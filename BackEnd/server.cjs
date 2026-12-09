@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const mongoose = require('mongoose');
+require('dotenv').config();
 
 const vaultServer = express();
 const serverPort = 4000;
@@ -10,42 +12,45 @@ vaultServer.use(cors());
 vaultServer.use(bodyParser.urlencoded({extended: true}));
 vaultServer.use(bodyParser.json());
 
-vaultServer.get('/', (req, res) => {
+const gameSchema = new mongoose.Schema({
+    gameName: String,
+    platform: String,
+    genre: String,
+    coverImage: String,
+    status: String,
+    rating: Number,
+    hoursPlayed: Number
+});
+
+const Game= mongoose.model('Game', gameSchema);
+
+vaultServer.get('/', (req, res)=>{
     res.send('GameVault server is running');
 });
 
-vaultServer.get('/api/library', (req, res) => {
-    const vaultCollection = [
-        {
-            gameName: "Elden Ring",
-            platform: "PS5",
-            genre: "Action RPG",
-            status: "Completed",
-            rating: 10,
-            hoursPlayed: 120
-        },
-        {
-            gameName: "Final Fantasy X",
-            platform: "PS5",
-            genre: "JRPG",
-            status: "Playing",
-            rating: 9,
-            hoursPlayed: 45
-        },
-        {
-            gameName: "Red Dead Redemption 2",
-            platform: "PC",
-            genre: "Adventure",
-            status: "Backlog",
-            rating: 0,
-            hoursPlayed: 0
-        }
-    ];
-
-    res.json(vaultCollection);
+vaultServer.get('/api/library', async (req, res)=>{
+    try {
+        const vaultCollection = await Game.find({});
+        res.json(vaultCollection);
+    } catch(error) {
+        res.status(500).json({message: 'Unable to retrieve games'});
+    }
 });
 
+mongoose.connect(process.env.MONGODB_URI, {
+    dbName: 'gamevault',
+    authSource: 'admin'
+})
+    .then(()=> {
+        console.log('Connected to MongoDB');
 
-vaultServer.listen(serverPort, () => {
-    console.log('GameVault server running on port ${serverPort}')
+        vaultServer.listen(serverPort, () => {
+    console.log(`GameVault server running on port ${serverPort}`);
+    });
+})
+
+
+.catch((error)=>{
+    console.error('MongoDB connection failed:', error);
 });
+
