@@ -14,6 +14,38 @@ vaultServer.get('/', (req, res) => {
     res.send('GameVault server is running');
 });
 
+vaultServer.get('/api/library', (req, res) => {
+    const vaultCollection = [
+        {
+            gameName: "Elden Ring",
+            platform: "PS5",
+            genre: "Action RPG",
+            status: "Completed",
+            rating: 10,
+            hoursPlayed: 120
+        },
+        {
+            gameName: "Final Fantasy X",
+            platform: "PS5",
+            genre: "JRPG",
+            status: "Playing",
+            rating: 9,
+            hoursPlayed: 45
+        },
+        {
+            gameName: "Red Dead Redemption 2",
+            platform: "PC",
+            genre: "Adventure",
+            status: "Backlog",
+            rating: 0,
+            hoursPlayed: 0
+        }
+    ];
+
+    res.json(vaultCollection);
+});
+
+
 vaultServer.listen(serverPort, () => {
     console.log('GameVault server running on port ${serverPort}')
 });
