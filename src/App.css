@@ -141,3 +141,31 @@
     background-color: #9272e8;
     color: #121212;
 }
+
+.library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.library-controls input,
+.library-controls select {
+    background-color: #292929;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.library-controls input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.library-controls input:focus,
+.library-controls select:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
