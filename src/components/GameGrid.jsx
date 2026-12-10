@@ -7,6 +7,7 @@ function GameGrid(props) {
                 <GameCard
                     gameDetails={entry}
                     key={entry._id}
+                    refreshLibrary={props.refreshLibrary}
                 />
             ))}
         </div>

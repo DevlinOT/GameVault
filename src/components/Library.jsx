@@ -3,19 +3,19 @@ import axios from 'axios';
 import GameGrid from './GameGrid';
 
 function Library() {
-    const[collection, setCollection]= useState([]);
+    const [collection, setCollection] = useState([]);
 
-    const refreshLibrary = () =>{
+    const refreshLibrary = () => {
         axios.get('http://localhost:4000/api/library')
-        .then((response)=> {
-            setCollection(response.data);
-        })
-        .catch((error)=>{
-            console.log(error);
-        })
+            .then((response) => {
+                setCollection(response.data);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
     };
 
-    useEffect(()=>{
+    useEffect(() => {
         refreshLibrary();
     }, []);
 
@@ -25,7 +25,10 @@ function Library() {
             <p>Browse your video game collection.</p>
             <p>Total games: {collection.length}</p>
 
-            <GameGrid collection={collection} />
+            <GameGrid
+                collection={collection}
+                refreshLibrary={refreshLibrary}
+            />
         </div>
     );
 }

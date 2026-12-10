@@ -1,4 +1,24 @@
+import axios from 'axios';
+
 function GameCard(props) {
+
+    const deleteGame = () => {
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this game?'
+        );
+
+        if (confirmed) {
+            axios.delete('http://localhost:4000/api/library/' + props.gameDetails._id)
+                .then(() => {
+                    props.refreshLibrary();
+                })
+                .catch((error) => {
+                    console.log(error);
+                    alert('Unable to delete game');
+                });
+        }
+    };
+
     return (
         <div className="game-card">
             {props.gameDetails.coverImage && (
@@ -16,6 +36,13 @@ function GameCard(props) {
                 <p>Status: {props.gameDetails.status}</p>
                 <p>Rating: {props.gameDetails.rating}/10</p>
                 <p>Hours played: {props.gameDetails.hoursPlayed}</p>
+
+                <button
+                    className="delete-button"
+                    onClick={deleteGame}
+                >
+                    Delete Game
+                </button>
             </div>
         </div>
     );

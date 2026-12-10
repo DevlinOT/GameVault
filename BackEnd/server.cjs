@@ -65,6 +65,28 @@ vaultServer.post('/api/library', async (req, res)=> {
     }
 });
 
+vaultServer.delete('/api/library/:id', async (req,res) => {
+    try{
+        const removeGame = await Game.findByIdAndDelete(req.params.id);
+
+        if(!removeGame){
+            return res.status(404).json({
+                message: 'Game not found'
+            });
+        }
+
+        res.status(200).json({
+            message: 'Game deleted successfully'
+        });
+    } catch(error){
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Unable to delete game'
+        });
+    }
+});
+
 mongoose.connect(process.env.MONGODB_URI, {
     dbName: 'gamevault',
     authSource: 'admin'
