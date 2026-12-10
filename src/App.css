@@ -59,3 +59,51 @@
     color: #cccccc;
     margin-bottom: 8px;
 }
+
+.game-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #333333;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.game-form label {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.game-form input,
+.game-form select {
+    background-color: #292929;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.game-form input:focus,
+.game-form select:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+.game-form button {
+    background-color: #a78bfa;
+    color: #121212;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-form button:hover {
+    background-color: #9272e8;
+}

@@ -37,6 +37,34 @@ vaultServer.get('/api/library', async (req, res)=>{
     }
 });
 
+vaultServer.post('/api/library', async (req, res)=> {
+    try {
+        const {
+            gameName, platform, genre, coverImage, status, rating, hoursPlayed } = req.body;
+
+            const newGame = new Game({
+                gameName,
+                platform,
+                genre,
+                coverImage,
+                status,
+                rating,
+                hoursPlayed
+            });
+
+            await newGame.save();
+
+            res.status(201).json({
+                message: 'Game added successfully',
+                game: newGame
+            });
+    } catch (error){
+        res.status(500).json({
+            message: 'Unable to add game'
+        });
+    }
+});
+
 mongoose.connect(process.env.MONGODB_URI, {
     dbName: 'gamevault',
     authSource: 'admin'
