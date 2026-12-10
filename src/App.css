@@ -123,3 +123,21 @@
 .delete-button:hover {
     background-color: #b02a37;
 }
+
+.edit-button {
+    display: block;
+    background-color: #a78bfa;
+    color: #121212;
+    border-radius: 6px;
+    padding: 10px 15px;
+    width: 100%;
+    margin-top: 15px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.edit-button:hover {
+    background-color: #9272e8;
+    color: #121212;
+}

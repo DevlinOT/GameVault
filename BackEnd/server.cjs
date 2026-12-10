@@ -87,6 +87,58 @@ vaultServer.delete('/api/library/:id', async (req,res) => {
     }
 });
 
+vaultServer.get('/api/library/:id', async (req, res) => {
+    try{
+        const selectedGame = await Game.findById(req.params.id);
+
+        if(!selectedGame) {
+            return res.status(404).json({
+                message: 'Game not found'
+            });
+        }
+
+        res.json(selectedGame);
+    } catch(error){
+        res.status(500).json({
+            message: 'Unable to retrieve game'
+        });  
+    }
+});
+
+vaultServer.put('/api/library/:id', async (req, res) => {
+    try {
+        const { gameName, platform, genre, coverImage, status, rating, hoursPlayed } = req.body;
+
+        const updatedGame = await Game.findByIdAndUpdate(
+            req.params.id,
+            {
+                gameName,
+                platform,
+                genre,
+                coverImage,
+                status,
+                rating,
+                hoursPlayed
+            },
+            { returnDocument: 'after', runValidators: true }
+        );
+
+        if (!updatedGame) {
+            return res.status(404).json({
+                message: 'Game not found'
+            });
+        }
+
+        res.json(updatedGame);
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: 'Unable to update game'
+        });
+    }
+});
+
 mongoose.connect(process.env.MONGODB_URI, {
     dbName: 'gamevault',
     authSource: 'admin'

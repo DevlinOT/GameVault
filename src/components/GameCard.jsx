@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 function GameCard(props) {
 
@@ -37,6 +38,13 @@ function GameCard(props) {
                 <p>Rating: {props.gameDetails.rating}/10</p>
                 <p>Hours played: {props.gameDetails.hoursPlayed}</p>
 
+
+                <Link
+                    to={'/edit-game/' + props.gameDetails._id}
+                    className="edit-button"
+                >
+                    Edit Game
+                </Link>
                 <button
                     className="delete-button"
                     onClick={deleteGame}
