@@ -1,16 +1,56 @@
-# React + Vite
+# GameVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+GameVault is a personal video game library management application developed for the Data Representation and Querying module at ATU.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The application allows users to organise their video game collection, track their gaming progress and discover what to play next.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- MongoDB Atlas
+- Express.js
+- React
+- Node.js
+- Vite
+- Mongoose
+- Axios
+- React Router
+- CSS and Bootstrap
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Add, view, edit and delete games.
+- Track game ratings and hours played.
+- Manage game completion status.
+- Search games by name.
+- Filter games by platform and status.
+- Sort games alphabetically, by rating or by hours played.
+- View collection statistics and completion progress.
+- Randomly select a game from the backlog.
+
+## Running the Application
+
+Install the frontend dependencies using `npm install` in the main project folder.
+
+Start the frontend using `npm run dev`.
+
+Navigate to the BackEnd folder and run `npm install` to install the backend dependencies.
+
+Create a `.env` file using the provided `.env.example` as a template and enter a valid MongoDB Atlas connection string.
+
+Start the backend using `node server.cjs`.
+
+The frontend runs on port 5173 and the backend runs on port 4000.
+
+## Documentation
+
+Further documentation and the User Guide can be found in the GitHub Wiki.
+
+## Developer
+
+Devlin O'Toole
+
+Computing and Digital Media
+
+Data Representation and Querying – 2026
